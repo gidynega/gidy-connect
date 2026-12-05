@@ -1,7 +1,8 @@
 
 /* =========================================
    GIDY CONNECT — SOCIAL ACCOUNT MANAGER
-   App Icons • Open Apps • Add • Edit • Delete
+   Version 4.0
+   Authentic Icons + Smart Connections
 ========================================= */
 
 (() => {
@@ -13,10 +14,11 @@
   const count = document.querySelector(".connection-count");
 
   if (!supabase || !container || !addButton) {
-    console.error("Social account manager initialization failed.");
+    console.error("Gidy Connect: Social manager initialization failed.");
     return;
   }
 
+  // Main platforms displayed on Home
   const platforms = {
     Facebook: {
       slug: "facebook",
@@ -25,7 +27,7 @@
     },
     Instagram: {
       slug: "instagram",
-      color: "#C13584",
+      color: "#E4405F",
       package: "com.instagram.android"
     },
     YouTube: {
@@ -35,7 +37,7 @@
     },
     TikTok: {
       slug: "tiktok",
-      color: "#111111",
+      color: "#25F4EE",
       package: "com.zhiliaoapp.musically"
     },
     Telegram: {
@@ -50,7 +52,7 @@
     },
     X: {
       slug: "x",
-      color: "#111111",
+      color: "#FFFFFF",
       package: "com.twitter.android"
     },
     LinkedIn: {
@@ -65,6 +67,15 @@
     }
   };
 
+  const homePlatforms = [
+    "Facebook",
+    "Instagram",
+    "YouTube",
+    "TikTok",
+    "Telegram",
+    "WhatsApp"
+  ];
+
   const platformNames = [
     ...Object.keys(platforms),
     "Other"
@@ -72,9 +83,93 @@
 
   let accounts = [];
 
+  // =====================================
+  // STYLES
+  // =====================================
+
   const style = document.createElement("style");
 
   style.textContent = `
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 13px;
+    }
+
+    .sa-platform-card {
+      min-width: 0;
+      min-height: 185px;
+      padding: 23px 10px 18px;
+      border: 1px solid rgba(154,145,255,.19);
+      border-radius: 24px;
+      background: linear-gradient(145deg,#191b35,#111426);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      transition: .2s ease;
+    }
+
+    .sa-platform-card:active {
+      transform: scale(.97);
+    }
+
+    .sa-platform-icon {
+      width: 76px;
+      height: 76px;
+      border: 2px solid #8178ff;
+      border-radius: 23px;
+      background: #20213c;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .sa-platform-icon:hover {
+      box-shadow: 0 0 22px rgba(129,120,255,.25);
+    }
+
+    .sa-platform-icon img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+
+    .sa-platform-card h3 {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .sa-platform-status {
+      color: #969bb4;
+      font-size: 12px;
+    }
+
+    .sa-platform-status.connected {
+      color: #65eee4;
+    }
+
+    .sa-management {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 5px;
+    }
+
+    .sa-management button {
+      padding: 7px 9px;
+      border: 1px solid rgba(154,145,255,.2);
+      border-radius: 8px;
+      background: #242743;
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
     .sa-modal {
       position: fixed;
       inset: 0;
@@ -82,7 +177,8 @@
       display: grid;
       place-items: center;
       padding: 16px;
-      background: rgba(0,0,0,.82);
+      background: rgba(0,0,0,.85);
+      backdrop-filter: blur(12px);
     }
 
     .sa-box {
@@ -97,14 +193,22 @@
       color: white;
     }
 
-    .sa-box h2 { margin-bottom: 15px; }
+    .sa-box h2 {
+      margin-bottom: 15px;
+    }
+
+    .sa-box label {
+      display: block;
+      margin-top: 13px;
+      font-size: 13px;
+    }
 
     .sa-box input:not([type="checkbox"]),
     .sa-box select {
       display: block;
       width: 100%;
       padding: 13px;
-      margin: 12px 0;
+      margin: 9px 0;
       border: 1px solid #39435f;
       border-radius: 10px;
       background: #090e1d;
@@ -116,98 +220,73 @@
       display: flex;
       gap: 9px;
       flex-wrap: wrap;
-      margin-top: 12px;
+      margin-top: 15px;
     }
 
-    .sa-actions button,
-    .sa-submit {
-      padding: 10px 14px;
+    .sa-actions button {
+      padding: 10px 13px;
       border: 0;
       border-radius: 9px;
       font-weight: 700;
     }
 
-    .sa-submit { background: #65eee4; color: #090b16; }
-    .sa-cancel { background: #292e46; color: white; }
-    .sa-delete { background: #692b3b; color: white; }
-    .sa-edit { background: #34345e; color: white; }
-    .sa-visibility { background: #16454b; color: #65eee4; }
-
-    .sa-card {
-      padding: 17px;
-      border: 1px solid #343957;
-      border-radius: 16px;
-      background: #151a30;
-      min-width: 0;
+    .sa-submit {
+      background: #65eee4;
+      color: #090b16;
     }
 
-    .sa-card-head {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-    }
-
-    .sa-app-icon {
-      width: 62px;
-      height: 62px;
-      min-width: 62px;
-      border-radius: 17px;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      text-decoration: none;
-      box-shadow: 0 5px 18px rgba(0,0,0,.25);
-    }
-
-    .sa-app-icon img {
-      width: 34px;
-      height: 34px;
-      object-fit: contain;
-    }
-
-    .sa-icon-fallback {
+    .sa-cancel {
+      background: #292e46;
       color: white;
-      font-size: 25px;
-      font-weight: 800;
     }
 
-    .sa-account-info {
-      min-width: 0;
+    .sa-delete {
+      background: #692b3b;
+      color: white;
     }
 
-    .sa-account-info strong {
-      display: block;
-      font-size: 17px;
-      margin-bottom: 5px;
+    .sa-edit {
+      background: #34345e;
+      color: white;
     }
 
-    .sa-handle {
+    .sa-visibility {
+      background: #16454b;
+      color: #65eee4;
+    }
+
+    .sa-message {
+      margin-top: 12px;
       color: #65eee4;
       font-size: 13px;
       overflow-wrap: anywhere;
     }
 
-    .sa-open-label {
-      display: inline-block;
-      margin-top: 5px;
-      color: #a6abc0;
-      font-size: 12px;
-      text-decoration: none;
+    .sa-message.error {
+      color: #ff7777;
     }
 
-    .sa-card small {
-      display: block;
-      color: #a6abc0;
-      margin-top: 15px;
-    }
+    @media(max-width:380px) {
+      .sa-platform-card {
+        min-height: 165px;
+      }
 
-    .sa-message {
-      color: #65eee4;
-      font-size: 13px;
+      .sa-platform-icon {
+        width: 65px;
+        height: 65px;
+      }
+
+      .sa-platform-card h3 {
+        font-size: 13px;
+      }
     }
   `;
 
   document.head.appendChild(style);
+
+  // =====================================
+  // HELPERS
+  // =====================================
 
   function showMessage(message) {
     alert(message);
@@ -217,6 +296,7 @@
     const { data, error } = await supabase.auth.getUser();
 
     if (error) throw error;
+
     return data.user;
   }
 
@@ -224,83 +304,78 @@
     document.querySelector(".sa-modal")?.remove();
   }
 
-  // Extract a readable account name without showing the full URL.
-  function getAccountLabel(account) {
-    try {
-      const url = new URL(account.account_url);
-      const parts = url.pathname.split("/").filter(Boolean);
-
-      if (account.platform === "Instagram" && parts[0]) {
-        return "@" + parts[0].replace(/^@/, "");
-      }
-
-      if (account.platform === "TikTok" && parts[0]) {
-        return parts[0].startsWith("@")
-          ? parts[0]
-          : "@" + parts[0];
-      }
-
-      if (parts[0]) {
-        return parts[0].length > 32
-          ? parts[0].slice(0, 29) + "..."
-          : parts[0];
-      }
-
-      return "View profile";
-    } catch {
-      return "View profile";
-    }
-  }
-
-  // Android opens the installed app when possible.
-  // If it is not installed, Android opens the website.
-  function getAppLink(account) {
-    const originalUrl = new URL(account.account_url);
-    const info = platforms[account.platform];
-
-    if (!info) return originalUrl.href;
-
-    const cleanPath = originalUrl.pathname || "/";
-    const fallback = encodeURIComponent(originalUrl.href);
-
-    return (
-      `intent://${originalUrl.host}${cleanPath}` +
-      `#Intent;scheme=https;package=${info.package};` +
-      `S.browser_fallback_url=${fallback};end`
+  function getAccount(platform) {
+    return accounts.find(item =>
+      item.platform === platform
     );
   }
 
-  function openForm(account = null) {
+  // =====================================
+  // OPEN CONNECTED SOCIAL PROFILE
+  // =====================================
+
+  function openSocialAccount(account) {
+    try {
+      const url = new URL(account.account_url);
+
+      if (!["https:", "http:"].includes(url.protocol)) {
+        throw new Error("Invalid account link.");
+      }
+
+      const info = platforms[account.platform];
+
+      // Android: attempt to open the installed native app.
+      if (
+        info &&
+        /android/i.test(navigator.userAgent)
+      ) {
+        const fallback = encodeURIComponent(url.href);
+
+        const intent =
+          `intent://${url.host}${url.pathname}${url.search}` +
+          `#Intent;scheme=https;package=${info.package};` +
+          `S.browser_fallback_url=${fallback};end`;
+
+        window.location.href = intent;
+
+      } else {
+        // iPhone, desktop and other devices:
+        // use the platform's normal universal/web link.
+        window.location.href = url.href;
+      }
+
+    } catch (error) {
+      console.error("Unable to open social account:", error);
+      showMessage("Unable to open this social account.");
+    }
+  }
+
+  // =====================================
+  // CONNECTION FORM
+  // =====================================
+
+  function openForm(account = null, selectedPlatform = null) {
+
     closeModal();
 
     const modal = document.createElement("div");
     modal.className = "sa-modal";
 
-    const options = platformNames.map(name =>
-      `<option value="${name}" ${
-        account?.platform === name ? "selected" : ""
-      }>${name}</option>`
-    ).join("");
-
-    const safeUrl = account
-      ? account.account_url
-          .replace(/&/g, "&amp;")
-          .replace(/"/g, "&quot;")
-      : "";
-
     modal.innerHTML = `
       <form class="sa-box">
-        <h2>${account ? "Edit Account" : "Add Social Account"}</h2>
 
-        <label>Platform</label>
-        <select id="sa-platform" required>${options}</select>
+        <h2>${account ? "Edit Account" : "Connect Account"}</h2>
 
-        <label>Account profile URL</label>
+        <label>Choose Social Platform</label>
+
+        <select id="sa-platform" required></select>
+
+        <label>Social Account Profile Link</label>
+
         <input
           id="sa-url"
           type="url"
-          placeholder="https://..."
-          value="${safeUrl}"
+          placeholder="Paste your profile link here"
           required
         >
 
@@ -308,27 +383,54 @@
           <input
             id="sa-visible"
             type="checkbox"
-            ${account?.is_visible !== false ? "checked" : ""}
+            checked
             style="display:inline;width:auto;margin-right:8px"
           >
           Show this account publicly
         </label>
 
         <div class="sa-actions">
+
           <button class="sa-submit" type="submit">
-            ${account ? "Save Changes" : "Add Account"}
+            ${account ? "Save Changes" : "Connect Account"}
           </button>
-          <button class="sa-cancel" type="button">Cancel</button>
+
+          <button class="sa-cancel" type="button">
+            Cancel
+          </button>
+
         </div>
 
         <p class="sa-message" role="status"></p>
+
       </form>
     `;
 
     document.body.appendChild(modal);
 
     const form = modal.querySelector("form");
+    const select = modal.querySelector("#sa-platform");
+    const urlInput = modal.querySelector("#sa-url");
+    const visibleInput = modal.querySelector("#sa-visible");
     const message = modal.querySelector(".sa-message");
+
+    // Create platform options safely
+    platformNames.forEach(name => {
+      const option = document.createElement("option");
+      option.value = name;
+      option.textContent = name;
+      select.appendChild(option);
+    });
+
+    select.value =
+      account?.platform ||
+      selectedPlatform ||
+      "Facebook";
+
+    if (account) {
+      urlInput.value = account.account_url;
+      visibleInput.checked = account.is_visible !== false;
+    }
 
     modal.querySelector(".sa-cancel").onclick = closeModal;
 
@@ -337,27 +439,39 @@
     });
 
     form.addEventListener("submit", async event => {
+
       event.preventDefault();
 
       const submit = form.querySelector(".sa-submit");
+
       submit.disabled = true;
-      message.textContent = "Saving...";
+      message.classList.remove("error");
+      message.textContent = "Saving your connection...";
 
       try {
+
         const user = await getUser();
 
         if (!user) {
-          throw new Error("Please sign in before managing accounts.");
+          throw new Error(
+            "Please sign in before connecting a social account."
+          );
         }
 
-        const platform = modal.querySelector("#sa-platform").value;
-        const url = modal.querySelector("#sa-url").value.trim();
-        const visible = modal.querySelector("#sa-visible").checked;
+        const platform = select.value;
+        const enteredUrl = urlInput.value.trim();
+        const visible = visibleInput.checked;
 
-        const parsedUrl = new URL(url);
+        let parsedUrl;
 
-        if (!["http:", "https:"].includes(parsedUrl.protocol)) {
-          throw new Error("Please enter a valid HTTP or HTTPS URL.");
+        try {
+          parsedUrl = new URL(enteredUrl);
+        } catch {
+          throw new Error("Please enter a valid profile URL.");
+        }
+
+        if (!["https:", "http:"].includes(parsedUrl.protocol)) {
+          throw new Error("Only HTTP and HTTPS links are allowed.");
         }
 
         const record = {
@@ -370,46 +484,73 @@
         let result;
 
         if (account) {
+
           result = await supabase
             .from("social_accounts")
             .update(record)
             .eq("id", account.id)
             .eq("user_id", user.id);
+
         } else {
+
           result = await supabase
             .from("social_accounts")
             .insert(record);
+
         }
 
         if (result.error) throw result.error;
 
         closeModal();
+
         await loadAccounts();
 
         showMessage(
           account
-            ? "Account updated successfully!"
-            : "Account added successfully!"
+            ? "Social account updated successfully!"
+            : "Social account connected successfully!"
         );
 
       } catch (error) {
+
         console.error(error);
-        message.textContent = error.message || "Unable to save account.";
+
+        message.textContent =
+          error.message || "Unable to save account.";
+
+        message.classList.add("error");
+
         submit.disabled = false;
       }
     });
   }
 
+  // =====================================
+  // EDIT ACCOUNT
+  // =====================================
+
   function editAccount(id) {
     const account = accounts.find(item => item.id === id);
-    if (account) openForm(account);
+
+    if (account) {
+      openForm(account);
+    }
   }
 
+  // =====================================
+  // DELETE ACCOUNT
+  // =====================================
+
   async function deleteAccount(id) {
-    if (!confirm("Are you sure you want to remove this account?")) return;
+
+    if (!confirm("Are you sure you want to remove this account?")) {
+      return;
+    }
 
     try {
+
       const user = await getUser();
+
       if (!user) throw new Error("Please sign in first.");
 
       const { error } = await supabase
@@ -421,25 +562,37 @@
       if (error) throw error;
 
       await loadAccounts();
+
       showMessage("Account removed successfully!");
 
     } catch (error) {
+
       console.error(error);
       showMessage(error.message);
     }
   }
 
+  // =====================================
+  // PUBLIC / PRIVATE
+  // =====================================
+
   async function toggleVisibility(id) {
+
     const account = accounts.find(item => item.id === id);
+
     if (!account) return;
 
     try {
+
       const user = await getUser();
+
       if (!user) throw new Error("Please sign in first.");
 
       const { error } = await supabase
         .from("social_accounts")
-        .update({ is_visible: !account.is_visible })
+        .update({
+          is_visible: !account.is_visible
+        })
         .eq("id", id)
         .eq("user_id", user.id);
 
@@ -448,117 +601,147 @@
       await loadAccounts();
 
     } catch (error) {
+
       console.error(error);
       showMessage(error.message);
     }
   }
 
-  function renderAccounts() {
-    container.innerHTML = "";
+  // =====================================
+  // AUTHENTIC SOCIAL ICON
+  // =====================================
 
-    if (count) {
-      count.textContent = `${accounts.length} Connected`;
-    }
+  function createSocialIcon(platform) {
 
-    accounts.forEach(account => {
-      const card = document.createElement("div");
-      card.className = "sa-card";
+    const info = platforms[platform];
 
-      const head = document.createElement("div");
-      head.className = "sa-card-head";
+    const button = document.createElement("button");
 
-      const info = platforms[account.platform];
+    button.type = "button";
+    button.className = "sa-platform-icon";
+    button.style.color = info.color;
 
-      const appLink = document.createElement("a");
-      appLink.className = "sa-app-icon";
-      appLink.href = getAppLink(account);
-      appLink.target = "_blank";
-      appLink.rel = "noopener noreferrer";
-      appLink.title = `Open ${account.platform}`;
-      appLink.setAttribute(
-        "aria-label",
-        `Open ${account.platform} profile`
-      );
+    button.setAttribute(
+      "aria-label",
+      `Open or connect ${platform}`
+    );
 
-      const background = info ? info.color : "#34345e";
-      appLink.style.background = background;
+    const logo = document.createElement("img");
 
-      if (info) {
-        const logo = document.createElement("img");
-        logo.src = `https://cdn.simpleicons.org/${info.slug}/ffffff`;
-        logo.alt = "";
-        logo.onerror = () => {
-          logo.remove();
-          const fallback = document.createElement("span");
-          fallback.className = "sa-icon-fallback";
-          fallback.textContent = account.platform.charAt(0);
-          appLink.appendChild(fallback);
-        };
-        appLink.appendChild(logo);
-      } else {
-        const fallback = document.createElement("span");
-        fallback.className = "sa-icon-fallback";
-        fallback.textContent = "G";
-        appLink.appendChild(fallback);
-      }
+    logo.src =
+      `https://cdn.simpleicons.org/${info.slug}/${info.color.replace("#", "")}`;
 
-      const accountInfo = document.createElement("div");
-      accountInfo.className = "sa-account-info";
+    logo.alt = `${platform} logo`;
 
-      const title = document.createElement("strong");
-      title.textContent = account.platform;
+    logo.onerror = () => {
+      logo.remove();
 
-      const handle = document.createElement("div");
-      handle.className = "sa-handle";
-      handle.textContent = getAccountLabel(account);
+      const fallback = document.createElement("span");
+      fallback.textContent = platform.charAt(0);
+      fallback.style.fontSize = "27px";
+      fallback.style.fontWeight = "900";
 
-      const openText = document.createElement("a");
-      openText.className = "sa-open-label";
-      openText.href = getAppLink(account);
-      openText.target = "_blank";
-      openText.rel = "noopener noreferrer";
-      openText.textContent = `Open ${account.platform}`;
+      button.appendChild(fallback);
+    };
 
-      accountInfo.append(title, handle, openText);
-      head.append(appLink, accountInfo);
+    button.appendChild(logo);
 
-      const status = document.createElement("small");
-      status.textContent = account.is_visible ? "Public" : "Private";
-
-      const actions = document.createElement("div");
-      actions.className = "sa-actions";
-
-      const visibility = document.createElement("button");
-      visibility.className = "sa-visibility";
-      visibility.textContent = account.is_visible
-        ? "Make Private"
-        : "Make Public";
-      visibility.onclick = () => toggleVisibility(account.id);
-
-      const edit = document.createElement("button");
-      edit.className = "sa-edit";
-      edit.textContent = "Edit";
-      edit.onclick = () => editAccount(account.id);
-
-      const remove = document.createElement("button");
-      remove.className = "sa-delete";
-      remove.textContent = "Remove";
-      remove.onclick = () => deleteAccount(account.id);
-
-      actions.append(visibility, edit, remove);
-      card.append(head, status, actions);
-      container.appendChild(card);
-    });
-
-    if (!accounts.length) {
-      const empty = document.createElement("p");
-      empty.textContent = "No social accounts added yet.";
-      container.appendChild(empty);
-    }
+    return button;
   }
 
+  // =====================================
+  // RENDER HOME DASHBOARD
+  // =====================================
+
+  function renderAccounts() {
+
+    container.innerHTML = "";
+
+    const connectedCount = homePlatforms.filter(platform =>
+      Boolean(getAccount(platform))
+    ).length;
+
+    if (count) {
+      count.textContent = `${connectedCount} Connected`;
+    }
+
+    homePlatforms.forEach(platform => {
+
+      const account = getAccount(platform);
+      const connected = Boolean(account);
+
+      const card = document.createElement("article");
+      card.className = "sa-platform-card";
+
+      const icon = createSocialIcon(platform);
+
+      icon.addEventListener("click", () => {
+
+        if (account) {
+          openSocialAccount(account);
+        } else {
+          openForm(null, platform);
+        }
+
+      });
+
+      const title = document.createElement("h3");
+      title.textContent = platform;
+
+      const status = document.createElement("p");
+
+      status.className =
+        connected
+          ? "sa-platform-status connected"
+          : "sa-platform-status";
+
+      status.textContent =
+        connected
+          ? "✓ Connected"
+          : "Not connected";
+
+      card.append(icon, title, status);
+
+      // Management controls appear only when connected
+      if (connected) {
+
+        const actions = document.createElement("div");
+        actions.className = "sa-management";
+
+        const edit = document.createElement("button");
+        edit.textContent = "Edit";
+        edit.onclick = () => editAccount(account.id);
+
+        const visibility = document.createElement("button");
+
+        visibility.textContent =
+          account.is_visible
+            ? "Make Private"
+            : "Make Public";
+
+        visibility.onclick = () =>
+          toggleVisibility(account.id);
+
+        const remove = document.createElement("button");
+        remove.textContent = "Remove";
+        remove.onclick = () => deleteAccount(account.id);
+
+        actions.append(edit, visibility, remove);
+        card.appendChild(actions);
+      }
+
+      container.appendChild(card);
+    });
+  }
+
+  // =====================================
+  // LOAD SUPABASE ACCOUNTS
+  // =====================================
+
   async function loadAccounts() {
+
     try {
+
       const user = await getUser();
 
       if (!user) {
@@ -576,27 +759,52 @@
       if (error) throw error;
 
       accounts = data || [];
+
       renderAccounts();
 
     } catch (error) {
-      console.error("Loading social accounts failed:", error);
-      showMessage(error.message);
+
+      console.error(
+        "Gidy Connect: Loading accounts failed:",
+        error
+      );
+
+      accounts = [];
+      renderAccounts();
     }
   }
 
-  // Prevent the old Add button action from running.
+  // =====================================
+  // ADD ACCOUNT BUTTON
+  // =====================================
+
   addButton.addEventListener("click", event => {
+
     event.preventDefault();
     event.stopImmediatePropagation();
+
     openForm();
+
   }, true);
 
+  // =====================================
+  // AUTHENTICATION CHANGES
+  // =====================================
+
   supabase.auth.onAuthStateChange(() => {
-    setTimeout(loadAccounts, 0);
+
+    setTimeout(() => {
+      loadAccounts();
+    }, 0);
+
   });
 
+  // INITIALIZATION
+  renderAccounts();
   loadAccounts();
 
-  console.log("Gidy Connect: Social account manager initialized.");
+  console.log(
+    "Gidy Connect Social Manager v4.0 initialized."
+  );
 
 })();
