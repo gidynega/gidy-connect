@@ -1,7 +1,8 @@
 
 /* =========================================
    GIDY CONNECT — NAVIGATION ENGINE
-   Version 3.0
+   Version 4.0
+   Home Dashboard Upgrade
 ========================================= */
 
 (() => {
@@ -15,13 +16,14 @@
   const welcome = main.querySelector(".welcome-section");
   const dashboard = main.querySelector(".dashboard-section");
   const profileSection = main.querySelector(".profile-section");
+  const addButton = document.getElementById("add-account");
 
-  if (!welcome || !dashboard || !profileSection) {
-    console.error("Gidy Connect: Required sections missing.");
+  if (!dashboard || !addButton) {
+    console.error("Gidy Connect: Dashboard initialization failed.");
     return;
   }
 
-  // Create independent page containers
+  // Create independent application pages
   const homePage = document.createElement("section");
   homePage.id = "home-page";
 
@@ -31,12 +33,16 @@
   const workspace = document.createElement("section");
   workspace.id = "gidy-workspace";
 
-  homePage.append(welcome, profileSection);
-  connectPage.appendChild(dashboard);
+  // Put the social dashboard directly on Home
+  if (welcome) welcome.remove();
 
-  main.append(homePage, connectPage, workspace);
+  if (profileSection) profileSection.remove();
 
-  // Workspace styling
+  homePage.appendChild(dashboard);
+
+  main.replaceChildren(homePage, connectPage, workspace);
+
+  // Application styling
   const style = document.createElement("style");
 
   style.textContent = `
@@ -52,7 +58,7 @@
       display: none;
       min-height: 70vh;
       padding-top: 30px;
-      padding-bottom: 30px;
+      padding-bottom: 35px;
     }
 
     .gidy-page-heading {
@@ -115,6 +121,17 @@
       font-size: 13px;
     }
 
+    .gidy-connect-action {
+      width: 100%;
+      min-height: 52px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg,#8178ff,#43dbe9);
+      color: #090b16;
+      font-weight: 800;
+    }
+
     @keyframes gidyPageIn {
       from {
         opacity: 0;
@@ -129,45 +146,44 @@
 
   document.head.appendChild(style);
 
-  // Switch between independent pages
-  function navigate(page) {
+  // Connect page content
+  connectPage.innerHTML = `
+    <div class="gidy-page-heading">
+      <h1>Connect Accounts</h1>
+      <p>Bring all your social platforms together.</p>
+    </div>
 
-    homePage.style.display = "none";
-    connectPage.style.display = "none";
-    workspace.style.display = "none";
+    <div class="gidy-workspace-card">
+      <h3>Your Social Connections</h3>
+      <p>
+        Connect Facebook, Instagram, YouTube, TikTok,
+        Telegram and WhatsApp to your Gidy Connect identity.
+      </p>
 
-    navItems.forEach(item => {
-      item.classList.toggle(
-        "active",
-        item.dataset.page === page
-      );
+      <button
+        type="button"
+        class="gidy-connect-action"
+        id="gidy-connect-new-account"
+      >
+        + Connect a Social Account
+      </button>
+    </div>
+  `;
+
+  // Connect page button opens the existing account manager
+  document
+    .getElementById("gidy-connect-new-account")
+    ?.addEventListener("click", () => {
+      addButton.click();
     });
 
-    if (page === "home") {
-      homePage.style.display = "block";
-    }
-
-    else if (page === "connections") {
-      connectPage.style.display = "block";
-    }
-
-    else {
-      workspace.style.display = "block";
-      renderWorkspace(page);
-    }
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
-  }
-
-  // Build workspace content
+  // Workspace pages
   function renderWorkspace(page) {
 
     workspace.innerHTML = "";
 
     if (page === "inbox") {
+
       workspace.innerHTML = `
         <div class="gidy-page-heading">
           <h1>Inbox</h1>
@@ -182,14 +198,14 @@
             appear here.
           </p>
           <p>
-            Native messaging and supported external
-            integrations are coming in our next development phase.
+            Messaging integrations will be developed
+            in a future update.
           </p>
         </div>
       `;
-    }
 
-    else if (page === "notifications") {
+    } else if (page === "notifications") {
+
       workspace.innerHTML = `
         <div class="gidy-page-heading">
           <h1>Activity</h1>
@@ -200,14 +216,13 @@
           <div class="empty-icon">♧</div>
           <h3>No Activity Yet</h3>
           <p>
-            New notifications and account activity
-            will appear here.
+            Your account activity will appear here.
           </p>
         </div>
       `;
-    }
 
-    else if (page === "profile") {
+    } else if (page === "profile") {
+
       workspace.innerHTML = `
         <div class="gidy-page-heading">
           <h1>My Profile</h1>
@@ -233,21 +248,20 @@
           <h3>Account & Security</h3>
           <p>
             Manage your login and account security
-            using the account button at the top.
+            using the profile button at the top.
           </p>
         </div>
       `;
 
       document
         .getElementById("workspace-create-profile")
-        ?.addEventListener("click", () => {
-          showProfileSetup();
-        });
+        ?.addEventListener("click", showProfileSetup);
     }
   }
 
-  // Profile creation entry point
+  // Profile setup screen
   function showProfileSetup() {
+
     workspace.innerHTML = `
       <div class="gidy-page-heading">
         <h1>Create Your Profile</h1>
@@ -262,8 +276,8 @@
           social links and privacy settings.
         </p>
         <p style="margin-top:12px">
-          The next development step will connect
-          this profile to your Supabase database.
+          Profile creation will be connected to
+          your Supabase database in the next phase.
         </p>
       </div>
 
@@ -284,25 +298,55 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  // Bottom navigation events
+  // Navigation engine
+  function navigate(page) {
+
+    homePage.style.display = "none";
+    connectPage.style.display = "none";
+    workspace.style.display = "none";
+
+    navItems.forEach(item => {
+      item.classList.toggle(
+        "active",
+        item.dataset.page === page
+      );
+    });
+
+    if (page === "home") {
+
+      homePage.style.display = "block";
+
+    } else if (page === "connections") {
+
+      connectPage.style.display = "block";
+
+    } else {
+
+      workspace.style.display = "block";
+      renderWorkspace(page);
+
+    }
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  }
+
+  // Navigation events
   navItems.forEach(item => {
+
     item.addEventListener("click", () => {
       navigate(item.dataset.page);
     });
+
   });
 
-  // Create Your Profile button on Home
-  const createProfileButton =
-    document.getElementById("create-profile");
-
-  createProfileButton?.addEventListener("click", () => {
-    navigate("profile");
-    showProfileSetup();
-  });
-
-  // Initial page
+  // Start on Home
   navigate("home");
 
-  console.log("Gidy Connect navigation v3.0 initialized.");
+  console.log(
+    "Gidy Connect Navigation v4.0 initialized."
+  );
 
 })();
