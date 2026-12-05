@@ -1,7 +1,8 @@
 
 /* =========================================
-   GIDY CONNECT — PREMIUM DESIGN SYSTEM
-   Version 1.0
+   GIDY CONNECT — PREMIUM MOBILE DESIGN
+   Version 4.0
+   Screenshot-inspired Home Dashboard
 ========================================= */
 
 :root {
@@ -12,10 +13,10 @@
   --cyan: #54e5ed;
   --text: #f5f6ff;
   --muted: #969bb4;
-  --border: rgba(154, 145, 255, 0.17);
-  --gradient: linear-gradient(135deg, #8178ff, #43dbe9);
-  --shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
-  --radius: 20px;
+  --border: rgba(154,145,255,.17);
+  --gradient: linear-gradient(135deg,#8178ff,#43dbe9);
+  --shadow: 0 12px 35px rgba(0,0,0,.25);
+  --radius: 22px;
 }
 
 /* RESET */
@@ -34,8 +35,8 @@ body {
   min-height: 100vh;
   background: var(--bg);
   color: var(--text);
-  font-family: Inter, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
+  font-family: Inter,-apple-system,BlinkMacSystemFont,
+    "Segoe UI",sans-serif;
   line-height: 1.6;
 }
 
@@ -69,13 +70,13 @@ a:focus-visible {
 /* HEADER */
 
 .app-header {
-  height: 76px;
+  height: 90px;
   padding: 0 5%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid var(--border);
-  background: rgba(9, 11, 22, 0.92);
+  background: rgba(9,11,22,.97);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -85,192 +86,192 @@ a:focus-visible {
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: -0.5px;
+  gap: 15px;
+  font-size: 22px;
+  font-weight: 850;
+  letter-spacing: -.6px;
 }
 
 .brand-icon {
-  width: 40px;
-  height: 40px;
+  width: 57px;
+  height: 57px;
   display: grid;
   place-items: center;
-  border-radius: 13px;
+  border-radius: 17px;
   background: var(--gradient);
   color: #080b16;
-  font-size: 23px;
+  font-size: 32px;
   font-weight: 900;
-  box-shadow: 0 0 22px rgba(104, 128, 255, 0.3);
+  box-shadow: 0 0 22px rgba(104,128,255,.3);
 }
 
 .profile-button {
-  width: 43px;
-  height: 43px;
+  width: 54px;
+  height: 54px;
   border: 1px solid var(--border);
   border-radius: 50%;
   background: var(--surface-light);
   font-weight: 800;
   color: var(--cyan);
+  font-size: 22px;
 }
 
-/* MAIN CONTENT */
+/* MAIN */
 
 main {
   padding: 0 5%;
 }
 
-.welcome-section {
-  padding: 65px 0 45px;
-}
-
-.eyebrow {
-  color: var(--cyan);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 3px;
-  margin-bottom: 15px;
-}
-
-.welcome-section h1 {
-  font-size: clamp(32px, 6vw, 55px);
-  line-height: 1.14;
-  letter-spacing: -2px;
-  font-weight: 850;
-  background: linear-gradient(
-    110deg,
-    #ffffff,
-    #a8a1ff,
-    #54e5ed
-  );
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-.welcome-description {
-  max-width: 540px;
-  margin-top: 18px;
-  color: var(--muted);
-  font-size: 15px;
+#main-content {
+  padding-top: 0;
 }
 
 /* DASHBOARD */
 
 .dashboard-section {
-  margin-top: 10px;
+  margin-top: 0;
+  padding-top: 22px;
 }
 
 .section-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 15px;
-  margin-bottom: 24px;
+  gap: 12px;
+  margin-bottom: 27px;
 }
 
-.section-heading h2,
-.profile-section h2 {
-  font-size: 21px;
+.section-heading h2 {
+  font-size: 20px;
   font-weight: 750;
+  display: none;
 }
 
-.section-heading p,
-.profile-section p {
+.section-heading p {
   color: var(--muted);
-  font-size: 13px;
-  margin-top: 4px;
+  font-size: 15px;
+  margin-top: 0;
 }
 
 .connection-count {
-  padding: 7px 12px;
-  background: rgba(84, 229, 237, 0.08);
+  padding: 8px 16px;
+  background: rgba(84,229,237,.08);
   color: var(--cyan);
-  border: 1px solid rgba(84, 229, 237, 0.2);
+  border: 1px solid rgba(84,229,237,.22);
   border-radius: 30px;
-  font-size: 11px;
+  font-size: 12px;
   white-space: nowrap;
-  font-weight: 700;
+  font-weight: 750;
 }
 
 /* SOCIAL GRID */
 
 .social-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px;
 }
 
-.social-card {
+/* PLATFORM CARDS */
+
+.sa-platform-card {
   min-width: 0;
-  min-height: 155px;
-  padding: 20px 12px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: linear-gradient(
-    145deg,
-    #171a32,
-    #111326
-  );
+  min-height: clamp(190px,40vw,285px);
+  padding: 20px 10px;
+  border: 1px solid rgba(154,145,255,.19);
+  border-radius: 27px;
+  background: linear-gradient(145deg,#191b35,#111426);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 9px;
-  transition: transform 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+  gap: 12px;
+  box-shadow: 0 8px 22px rgba(0,0,0,.08);
+  transition: transform .2s ease,border-color .2s ease;
 }
 
-.social-card:hover {
-  transform: translateY(-5px);
-  border-color: var(--primary);
-  box-shadow: 0 12px 30px rgba(104, 112, 255, 0.13);
+.sa-platform-card:active {
+  transform: scale(.97);
 }
 
-.social-icon {
-  width: 55px;
-  height: 55px;
+.sa-platform-icon {
+  width: clamp(65px,12vw,106px);
+  height: clamp(65px,12vw,106px);
+  flex-shrink: 0;
+  border: 2px solid #8178ff;
+  border-radius: 27px;
+  background: #20213c;
   display: grid;
   place-items: center;
-  border: 1px solid var(--primary);
-  border-radius: 18px;
-  background: rgba(129, 120, 255, 0.1);
-  color: var(--cyan);
-  font-size: 25px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.sa-platform-icon:hover {
+  box-shadow: 0 0 22px rgba(129,120,255,.25);
+  background: #272947;
+}
+
+.sa-platform-icon img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.sa-platform-card h3 {
+  font-size: clamp(14px,2.7vw,19px);
   font-weight: 800;
+  line-height: 1.4;
 }
 
-.social-card h3 {
-  font-size: 14px;
-  font-weight: 750;
-}
-
-.social-card p {
+.sa-platform-status {
   color: var(--muted);
-  font-size: 11px;
-  overflow-wrap: anywhere;
+  font-size: 13px;
 }
 
-/* CONNECT BUTTON */
+.sa-platform-status.connected {
+  color: var(--cyan);
+}
+
+/* ACCOUNT MANAGEMENT */
+
+.sa-management {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.sa-management button {
+  padding: 6px 8px;
+  border: 1px solid rgba(154,145,255,.2);
+  border-radius: 8px;
+  background: #242743;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* ADD ACCOUNT */
 
 .add-account-button {
   width: 100%;
-  min-height: 54px;
-  margin-top: 22px;
+  min-height: 60px;
+  margin-top: 28px;
   border: 0;
-  border-radius: 15px;
+  border-radius: 17px;
   background: var(--gradient);
   color: #080b16;
-  font-weight: 800;
-  font-size: 14px;
-  box-shadow: 0 8px 24px rgba(91, 130, 255, 0.2);
-  transition: transform 0.2s ease;
+  font-weight: 850;
+  font-size: 16px;
+  box-shadow: 0 8px 24px rgba(91,130,255,.2);
+  transition: transform .2s ease;
 }
 
-.add-account-button:hover {
-  transform: translateY(-2px);
+.add-account-button:active {
+  transform: scale(.98);
 }
 
 /* PROFILE SECTION */
@@ -282,13 +283,19 @@ main {
   border-radius: var(--radius);
   background: linear-gradient(
     135deg,
-    rgba(129, 120, 255, 0.13),
-    rgba(84, 229, 237, 0.04)
+    rgba(129,120,255,.13),
+    rgba(84,229,237,.04)
   );
 }
 
+.profile-section h2 {
+  font-size: 21px;
+}
+
 .profile-section p {
-  max-width: 500px;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 4px;
   margin-bottom: 18px;
 }
 
@@ -296,10 +303,9 @@ main {
   padding: 11px 18px;
   border: 1px solid var(--primary);
   border-radius: 12px;
-  background: rgba(129, 120, 255, 0.12);
+  background: rgba(129,120,255,.12);
   color: white;
   font-weight: 700;
-  font-size: 13px;
 }
 
 /* BOTTOM NAVIGATION */
@@ -312,12 +318,12 @@ main {
   transform: translateX(-50%);
   width: 100%;
   max-width: 1200px;
-  min-height: 76px;
-  padding: 9px 3%;
+  min-height: 85px;
+  padding: 10px 3%;
   display: flex;
   align-items: center;
   justify-content: space-around;
-  background: rgba(13, 16, 32, 0.96);
+  background: rgba(13,16,32,.98);
   border-top: 1px solid var(--border);
   backdrop-filter: blur(20px);
 }
@@ -327,20 +333,20 @@ main {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: 5px;
   border: none;
   background: transparent;
   color: var(--muted);
-  transition: color 0.2s ease;
+  transition: color .2s ease;
 }
 
 .nav-item span {
-  font-size: 24px;
+  font-size: 29px;
   line-height: 1.2;
 }
 
 .nav-item small {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 650;
 }
 
@@ -348,79 +354,80 @@ main {
   color: var(--cyan);
 }
 
-/* TABLETS */
+/* CONNECT WORKSPACE */
 
-@media (min-width: 700px) {
-  main {
-    padding-left: 7%;
-    padding-right: 7%;
-  }
-
-  .welcome-section {
-    padding-top: 85px;
-  }
-
-  .social-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .social-card {
-    min-height: 180px;
-  }
+.gidy-page-heading {
+  margin-bottom: 25px;
 }
 
-/* MOBILE */
-
-@media (max-width: 480px) {
-  .app-header {
-    height: 68px;
-  }
-
-  .welcome-section {
-    padding-top: 48px;
-  }
-
-  .welcome-section h1 {
-    letter-spacing: -1.2px;
-  }
-
-  .social-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .social-card {
-    min-height: 145px;
-    padding: 16px 8px;
-  }
-
-  .section-heading h2 {
-    font-size: 18px;
-  }
-
-  .connection-count {
-    font-size: 10px;
-  }
-
-  .profile-section {
-    padding: 20px;
-  }
+.gidy-page-heading h1 {
+  font-size: 27px;
+  margin-bottom: 7px;
 }
 
-/* ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-  }
+.gidy-page-heading p {
+  color: var(--muted);
+  font-size: 14px;
 }
 
-/* =========================================
-   GIDY CONNECT — CONNECTION WINDOW
-========================================= */
+.gidy-workspace-card {
+  padding: 22px;
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  background: var(--surface);
+}
+
+.gidy-workspace-card h3 {
+  margin-bottom: 9px;
+}
+
+.gidy-workspace-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.gidy-workspace-button {
+  margin-top: 16px;
+  padding: 12px 18px;
+  border: 1px solid var(--primary);
+  border-radius: 11px;
+  background: #222541;
+  color: white;
+  font-weight: 700;
+}
+
+.gidy-empty-state {
+  padding: 45px 20px;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  background: var(--surface);
+}
+
+.gidy-empty-state .empty-icon {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+.gidy-empty-state p {
+  color: var(--muted);
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.gidy-connect-action {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 14px;
+  background: var(--gradient);
+  color: #090b16;
+  font-weight: 800;
+}
+
+/* CONNECTION MODAL */
 
 .connection-modal {
   position: fixed;
@@ -430,9 +437,8 @@ main {
   align-items: center;
   justify-content: center;
   padding: 16px;
-  background: rgba(3, 5, 15, 0.85);
+  background: rgba(3,5,15,.85);
   backdrop-filter: blur(12px);
-  animation: modalFade 0.2s ease;
 }
 
 .connection-dialog {
@@ -445,7 +451,7 @@ main {
   border: 1px solid var(--border);
   border-radius: 25px;
   background: #111528;
-  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 25px 80px rgba(0,0,0,.55);
 }
 
 .modal-close {
@@ -503,7 +509,7 @@ main {
 
 .modal-platform-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2,minmax(0,1fr));
   gap: 12px;
 }
 
@@ -518,11 +524,6 @@ main {
   border: 1px solid var(--border);
   border-radius: 17px;
   background: #181c32;
-  transition: 0.2s ease;
-}
-
-.modal-platform-card:active {
-  transform: scale(0.97);
 }
 
 .modal-platform-icon {
@@ -542,9 +543,9 @@ main {
 .platform-details {
   margin-top: 20px;
   padding: 19px;
-  border: 1px solid rgba(84, 229, 237, 0.25);
+  border: 1px solid rgba(84,229,237,.25);
   border-radius: 17px;
-  background: rgba(84, 229, 237, 0.05);
+  background: rgba(84,229,237,.05);
 }
 
 .platform-details[hidden] {
@@ -599,13 +600,230 @@ main {
   text-align: center;
 }
 
-@keyframes modalFade {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
+/* AUTHENTICATION WORKS WITH EXISTING auth.js */
+
+.gidy-auth-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0,0,0,.8);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.gidy-auth-box {
+  background: #111629;
+  color: white;
+  width: 100%;
+  max-width: 400px;
+  padding: 28px;
+  border-radius: 18px;
+  border: 1px solid #303957;
+  box-sizing: border-box;
+}
+
+.gidy-auth-box input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px;
+  margin: 12px 0;
+  border-radius: 9px;
+  border: 1px solid #39435f;
+  background: #090e1d;
+  color: white;
+}
+
+.gidy-auth-box button {
+  padding: 12px;
+  border-radius: 9px;
+  border: none;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.gidy-auth-submit {
+  width: 100%;
+  background: var(--cyan);
+  color: #090b16;
+  font-weight: bold;
+}
+
+.gidy-auth-switch {
+  background: transparent;
+  color: var(--cyan);
+}
+
+.gidy-auth-close {
+  float: right;
+  background: transparent;
+  color: white;
+  font-size: 22px;
+}
+
+.gidy-auth-message {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  color: var(--cyan);
+  min-height: 18px;
+}
+
+.gidy-auth-message.error {
+  color: #ff7777;
+}
+
+/* TABLETS AND DESKTOP */
+
+@media(min-width:700px) {
+
+  main {
+    padding-left: 7%;
+    padding-right: 7%;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  .social-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 22px;
+  }
+
+  .sa-platform-card {
+    min-height: 230px;
+  }
+}
+
+/* MOBILE */
+
+@media(max-width:480px) {
+
+  .app-header {
+    height: 75px;
+  }
+
+  .brand {
+    font-size: 19px;
+    gap: 11px;
+  }
+
+  .brand-icon {
+    width: 49px;
+    height: 49px;
+    font-size: 27px;
+  }
+
+  .profile-button {
+    width: 47px;
+    height: 47px;
+  }
+
+  main {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .dashboard-section {
+    padding-top: 18px;
+  }
+
+  .section-heading {
+    margin-bottom: 22px;
+  }
+
+  .section-heading p {
+    font-size: 13px;
+  }
+
+  .connection-count {
+    padding: 7px 11px;
+    font-size: 10px;
+  }
+
+  .social-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+  }
+
+  .sa-platform-card {
+    min-height: 175px;
+    padding: 16px 6px;
+    border-radius: 23px;
+    gap: 9px;
+  }
+
+  .sa-platform-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 22px;
+  }
+
+  .sa-platform-icon img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .sa-platform-card h3 {
+    font-size: 14px;
+  }
+
+  .sa-platform-status {
+    font-size: 11px;
+  }
+
+  .add-account-button {
+    min-height: 55px;
+    margin-top: 22px;
+    font-size: 14px;
+  }
+
+  .bottom-navigation {
+    min-height: 77px;
+    padding: 8px 2%;
+  }
+
+  .nav-item {
+    min-width: 50px;
+    gap: 4px;
+  }
+
+  .nav-item span {
+    font-size: 25px;
+  }
+
+  .nav-item small {
+    font-size: 10px;
+  }
+}
+
+/* SMALL PHONES */
+
+@media(max-width:350px) {
+
+  .brand {
+    font-size: 16px;
+  }
+
+  .sa-platform-card {
+    min-height: 155px;
+  }
+
+  .sa-platform-icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .nav-item small {
+    font-size: 9px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media(prefers-reduced-motion:reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
   }
 }
